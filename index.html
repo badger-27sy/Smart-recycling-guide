@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Schlaue Mülltrennung in Korea | 슬기로운 분리배출</title>
+  <title>슬기로운 분리배출 (Schlaue Mülltrennung in Korea)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Jua, Gaegu, Nunito -->
@@ -44,10 +44,15 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+    }
+
     body {
       font-family: 'Nunito', 'Jua', sans-serif;
       color: #5A3E2B;
-      background-color: #FFFDF5;
+      background-color: #74C95E;
       overflow-x: hidden;
     }
 
@@ -55,22 +60,21 @@
       font-family: 'Jua', 'Gaegu', 'Nunito', sans-serif;
     }
 
-    /* 첫 번째 화면 상단: 뭉게구름 + 맑은 하늘색 배경 */
+    /* 첫 화면 상단: 뭉게구름 + 하늘색 그라데이션 */
     .landing-sky-bg {
       position: relative;
-      background: linear-gradient(180deg, #C3E7FA 0%, #E3F4FA 65%, #F2FAFD 100%);
+      background: linear-gradient(180deg, #BCE5FA 0%, #E3F4FA 72%, #F3FAFD 100%);
       overflow: hidden;
     }
 
     .cloud-puff {
       position: absolute;
-      background: rgba(255, 253, 245, 0.85);
+      background: rgba(255, 253, 245, 0.88);
       border-radius: 9999px;
       pointer-events: none;
-      filter: blur(0.2px);
     }
 
-    /* 첫 번째 화면 하단: 삼각 체크 잔디밭 패턴 */
+    /* 첫 화면 하단: 삼각 체크 잔디밭 배경 (화면 하단까지 끊김 없이 확장) */
     .landing-meadow-bg {
       background-color: #74C95E;
       background-image:
@@ -83,7 +87,7 @@
       background-repeat: repeat;
     }
 
-    /* 두 번째 화면: 동물의 숲 도감 스타일 하늘색 도트 패턴 */
+    /* 두 번째 화면: 하늘색 도트 패턴 */
     .guide-dot-bg {
       background-color: #E3F4FA;
       background-image:
@@ -196,7 +200,7 @@
        상단 헤더 (잎사귀 로고 타이틀 + Startseite 버튼 + Deutsch/한국어 토글)
        ========================================================= -->
   <header class="sticky top-0 z-40 bg-ac-cream/95 backdrop-blur-sm border-b-2 border-ac-border">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-13 py-1.5 flex items-center justify-between gap-2">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
       <!-- 잎사귀 로고 타이틀 -->
       <button
         id="leafLogoBtn"
@@ -214,7 +218,7 @@
         </span>
       </button>
 
-      <!-- 우측: Startseite 버튼 + Deutsch / 한국어 토글 -->
+      <!-- 우측: Startseite / 첫 화면 버튼 + Deutsch / 한국어 토글 -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           id="startseiteBtn"
@@ -247,55 +251,55 @@
   <main class="flex-grow flex flex-col">
 
     <!-- =========================================================
-         첫 번째 화면 (Startseite)
+         첫 번째 화면 (Startseite / 첫 화면)
          ========================================================= -->
-    <section id="landingScreen" class="flex-grow flex flex-col justify-between screen-fade">
+    <section id="landingScreen" class="flex-grow flex flex-col screen-fade">
       <!-- 상단 하늘 + 뭉게구름 영역 -->
-      <div class="landing-sky-bg px-4 pt-5 sm:pt-6 pb-5 text-center">
+      <div class="landing-sky-bg px-4 pt-4 sm:pt-5 pb-4 text-center shrink-0">
         <!-- 뭉게구름 장식 -->
-        <div class="cloud-puff w-24 h-9 top-3 left-6 opacity-80"></div>
-        <div class="cloud-puff w-32 h-11 top-6 right-8 opacity-75"></div>
-        <div class="cloud-puff w-20 h-7 bottom-3 left-1/4 opacity-70"></div>
+        <div class="cloud-puff w-24 h-9 top-2.5 left-5 opacity-85"></div>
+        <div class="cloud-puff w-32 h-11 top-5 right-7 opacity-80"></div>
+        <div class="cloud-puff w-20 h-7 bottom-2 left-1/4 opacity-75"></div>
 
         <div class="relative z-10 max-w-4xl mx-auto">
           <!-- 패치워크 타일 타이틀 로고 -->
-          <div id="patchworkLogo" class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 mb-2">
+          <div id="patchworkLogo" class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 mb-1.5">
             <!-- JS 렌더링 -->
           </div>
 
           <!-- 부제 -->
-          <p id="landingSubtitle" class="font-hand text-base sm:text-lg font-bold text-ac-brown/85 mb-3.5">
+          <p id="landingSubtitle" class="font-hand text-sm sm:text-base font-bold text-ac-brown/85 mb-2.5">
             <!-- JS 렌더링 -->
           </p>
 
           <!-- 구름 말풍선 안내문 + 주황색 역삼각형(▼) -->
-          <div class="ac-dialog max-w-2xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 text-center">
+          <div class="ac-dialog max-w-2xl mx-auto px-4 sm:px-5 py-3 text-center">
             <p id="landingSpeech" class="text-xs sm:text-sm font-bold text-ac-brown leading-relaxed">
               <!-- JS 렌더링 -->
             </p>
-            <div class="mt-1.5 leading-none">
-              <span class="ac-arrow text-sm" aria-hidden="true">▼</span>
+            <div class="mt-1 leading-none">
+              <span class="ac-arrow text-xs sm:text-sm" aria-hidden="true">▼</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 하단 삼각 체크 잔디밭 영역: 시작 버튼 + 3개 핵심 요약 카드 -->
-      <div class="landing-meadow-bg border-t-4 border-ac-meadowDark px-4 py-4 sm:py-5">
-        <div class="max-w-4xl mx-auto flex flex-col items-center gap-3.5 sm:gap-4">
+      <!-- 하단 삼각 체크 잔디밭 영역: 시작 버튼 + 3개 핵심 요약 카드 + 도착 후 첫 분리배출 체크리스트 스트립 (flex-grow로 하단 빈틈 방지) -->
+      <div class="landing-meadow-bg flex-grow border-t-4 border-ac-meadowDark px-4 py-4 sm:py-5 flex flex-col justify-between">
+        <div class="max-w-4xl w-full mx-auto flex flex-col items-center gap-3 sm:gap-3.5">
           <!-- 시작 버튼 -->
           <button
             id="startGuideBtn"
             type="button"
-            class="ac-start-btn px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-white font-ac text-sm sm:text-base font-bold cursor-pointer"
+            class="ac-start-btn px-6 py-2.5 rounded-full text-white font-ac text-sm sm:text-base font-bold cursor-pointer"
           >
-            <span id="startGuideBtnText">Mülltrennungs-Guide starten! →</span>
+            <span id="startGuideBtnText">Mülltrennungs-Guide starten!</span>
           </button>
 
-          <!-- 3개 핵심 요약 카드 (나란히 배치) -->
+          <!-- 3개 핵심 요약 카드 -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full">
             <div class="bg-ac-cream border-2 border-ac-border rounded-2xl px-3.5 py-2.5 text-center shadow-xs">
-              <div class="text-lg leading-none mb-1">🛍️</div>
+              <div class="text-lg leading-none mb-1">🛍️ <span class="text-xs">🌱</span></div>
               <h2 id="summary1Title" class="font-ac text-xs sm:text-sm font-bold text-ac-brown">
                 Offizielle Müllbeutel
               </h2>
@@ -305,7 +309,7 @@
             </div>
 
             <div class="bg-ac-cream border-2 border-ac-border rounded-2xl px-3.5 py-2.5 text-center shadow-xs">
-              <div class="text-lg leading-none mb-1">🦴</div>
+              <div class="text-lg leading-none mb-1">🦴 <span class="text-xs">🌼</span></div>
               <h2 id="summary2Title" class="font-ac text-xs sm:text-sm font-bold text-ac-brown">
                 Strenger Biomüll
               </h2>
@@ -315,13 +319,36 @@
             </div>
 
             <div class="bg-ac-cream border-2 border-ac-border rounded-2xl px-3.5 py-2.5 text-center shadow-xs">
-              <div class="text-lg leading-none mb-1">🧴</div>
+              <div class="text-lg leading-none mb-1">🧴 <span class="text-xs">🍃</span></div>
               <h2 id="summary3Title" class="font-ac text-xs sm:text-sm font-bold text-ac-brown">
                 Kein PET-Pfand
               </h2>
               <p id="summary3Desc" class="text-[11px] sm:text-xs font-semibold text-ac-brown/75 mt-0.5 leading-snug">
                 <!-- JS 렌더링 -->
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 도착 후 첫 분리배출 체크리스트 스트립 (잔디 하단 여백을 자연스럽게 채움) -->
+        <div class="max-w-4xl w-full mx-auto mt-3.5 pt-1">
+          <div class="bg-ac-cream/95 border-2 border-ac-border rounded-2xl px-3.5 py-2.5 shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span id="checklistHeading" class="font-ac text-xs sm:text-sm font-bold text-ac-brown">
+                🌱 Erste Mülltrennung-Checkliste
+              </span>
+              <span class="text-[11px] font-extrabold text-ac-leafDark">🌸 🌼 🍃</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] sm:text-xs font-bold text-ac-brown/85">
+              <div id="checkStep1" class="bg-ac-ivory/90 border border-ac-border rounded-xl px-2.5 py-1.5">
+                <!-- JS 렌더링 -->
+              </div>
+              <div id="checkStep2" class="bg-ac-ivory/90 border border-ac-border rounded-xl px-2.5 py-1.5">
+                <!-- JS 렌더링 -->
+              </div>
+              <div id="checkStep3" class="bg-ac-ivory/90 border border-ac-border rounded-xl px-2.5 py-1.5">
+                <!-- JS 렌더링 -->
+              </div>
             </div>
           </div>
         </div>
@@ -334,7 +361,7 @@
     <section id="guideScreen" class="hidden flex-grow guide-dot-bg px-3 sm:px-5 py-4 sm:py-5 screen-fade">
       <div class="max-w-5xl mx-auto space-y-3.5 sm:space-y-4">
 
-        <!-- 3개 탭 (Restmüll / Biomüll / Recycling) -->
+        <!-- 3개 탭 (일반 쓰레기 / 음식물 쓰레기 / 재활용품) -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3" role="tablist">
           <button
             type="button"
@@ -344,7 +371,7 @@
             class="guide-tab py-2 sm:py-2.5 px-2 sm:px-3 rounded-2xl border-2 font-ac text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🗑️</span>
-            <span id="tabTitleRest" class="truncate">Restmüll</span>
+            <span id="tabTitleRest" class="truncate">일반 쓰레기 (Restmüll)</span>
           </button>
 
           <button
@@ -355,7 +382,7 @@
             class="guide-tab py-2 sm:py-2.5 px-2 sm:px-3 rounded-2xl border-2 font-ac text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🍌</span>
-            <span id="tabTitleBio" class="truncate">Biomüll</span>
+            <span id="tabTitleBio" class="truncate">음식물 쓰레기 (Biomüll)</span>
           </button>
 
           <button
@@ -366,11 +393,11 @@
             class="guide-tab py-2 sm:py-2.5 px-2 sm:px-3 rounded-2xl border-2 font-ac text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>♻️</span>
-            <span id="tabTitleRec" class="truncate">Recycling</span>
+            <span id="tabTitleRec" class="truncate">재활용품 (Recycling)</span>
           </button>
         </div>
 
-        <!-- 3열 플립 카드 그리드 (데스크톱 3열, 태블릿 2열, 모바일 1열 / 탭당 9개) -->
+        <!-- 3열 플립 카드 그리드 (탭당 9개, 총 27개) -->
         <div id="flipCardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           <!-- JS 렌더링 -->
         </div>
@@ -395,10 +422,10 @@
             </div>
           </div>
 
-          <!-- 편의점·마트 등에서 바로 보여주고 🔊 Anhören 버튼으로 한국어 음성 재생하는 대화 상자 -->
+          <!-- 편의점·마트 제시용 대화 상자 + 🔊 Anhören / 발음 듣기 버튼 -->
           <div class="lg:col-span-7 ac-dialog p-3.5 sm:p-4 flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span id="dialogHeaderBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-ac-brown text-[11px] font-extrabold">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-ac-brown text-[11px] font-extrabold">
                 <span>🏪</span>
                 <span id="dialogHeaderText">Für Convenience Store &amp; Mart</span>
               </span>
@@ -432,7 +459,7 @@
 
   </main>
 
-  <!-- 안내 배너 (TTS 상태 / 미지원 안내) -->
+  <!-- 안내 토스트 -->
   <div
     id="statusToast"
     class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-ac-brown text-ac-cream border-2 border-ac-border text-xs font-extrabold shadow-lg max-w-[92vw] text-center"
@@ -448,47 +475,55 @@
     const uiText = {
       de: {
         headerTitle: 'Schlaue Mülltrennung',
-        startseiteBtn: 'Startseite',
-        subtitle: 'Insel-Guide Korea für Studierende',
+        startseiteBtn: 'Startseite / 첫 화면',
+        subtitle: 'Insel-Guide Korea für deutschsprachige Studierende',
         speech:
           'Willkommen in Korea! Hier gibt es keinen <span class="text-ac-orange font-extrabold">Gelben Sack</span> und kein klassisches <span class="text-ac-leafDark font-extrabold">PET-Pfand</span> wie in Deutschland. Mit den offiziellen <strong>Jongnyangje-Beuteln</strong> und den 3 Bereichen findest du dich sofort zurecht!',
-        startBtn: 'Mülltrennungs-Guide starten! →',
+        startBtn: 'Mülltrennungs-Guide starten! / 분리배출 가이드 시작하기',
         sum1Title: 'Offizielle Müllbeutel',
         sum1Desc: 'Rest- & Biomüll nur in gekauften Jongnyangje-Beuteln.',
         sum2Title: 'Strenger Biomüll',
-        sum2Desc: 'Eierschalen, Knochen & Schalen gehören in den Restmüll.',
+        sum2Desc: 'Knochen, Schalen & Kerne gehören in den Restmüll.',
         sum3Title: 'Kein PET-Pfand',
         sum3Desc: 'Etikett abziehen, flach drücken & kostenlos recyceln.',
-        tabRest: 'Restmüll',
-        tabBio: 'Biomüll',
-        tabRec: 'Recycling',
+        checklistHeading: '🌱 Erste Mülltrennung-Checkliste / 도착 후 첫 분리배출 체크리스트',
+        check1: '1. 🏪 Jongnyangje-Beutel im Mart/Convenience Store kaufen',
+        check2: '2. 🦴 Knochen, Muscheln & Eierschalen in den Restmüll',
+        check3: '3. 🧴 PET-Etikett entfernen & flach drücken',
+        tabRest: '일반 쓰레기 (Restmüll)',
+        tabBio: '음식물 쓰레기 (Biomüll)',
+        tabRec: '재활용품 (Recycling)',
         tipBadge: '💡 Insel-Tipp',
         dialogBadge: 'Für Convenience Store & Mart',
-        listenBtn: 'Anhören',
+        listenBtn: '🔊 Anhören / 발음 듣기',
         flipHint: 'Klicken zum Drehen ↻',
         backHint: 'Zurück ↺',
         ttsPlaying: '🔊 Koreanische Aussprache wird abgespielt...',
-        ttsFallback: 'Sprachausgabe wird hier nicht unterstützt – zeige den koreanischen Text direkt vor!'
+        ttsFallback: 'Sprachausgabe nicht verfügbar – zeige den koreanischen Text direkt vor!'
       },
       ko: {
         headerTitle: '슬기로운 분리배출',
-        startseiteBtn: 'Startseite',
-        subtitle: '독일어권 유학생을 위한 한국 생활 안내',
+        startseiteBtn: 'Startseite / 첫 화면',
+        subtitle: '독일어권 유학생을 위한 한국 생활 분리배출 안내',
         speech:
           '한국에 오신 걸 환영해요! 한국에는 독일의 <span class="text-ac-orange font-extrabold">Gelber Sack</span>이나 생수병 <span class="text-ac-leafDark font-extrabold">Pfand</span> 제도와 다른 점이 많아요. <strong>종량제 봉투</strong> 규칙과 3가지 탭으로 쉽게 확인해 보세요!',
-        startBtn: '분리배출 가이드 시작하기! →',
+        startBtn: 'Mülltrennungs-Guide starten! / 분리배출 가이드 시작하기',
         sum1Title: '공식 종량제 봉투',
         sum1Desc: '일반·음식물 쓰레기는 구매한 규격 봉투에 배출해요.',
         sum2Title: '엄격한 음식물 기준',
         sum2Desc: '뼈·조개·달걀껍데기·딱딱한 씨앗은 일반 쓰레기예요.',
         sum3Title: '공병 보증금 없음',
         sum3Desc: '라벨 제거·압착 후 재활용함에 무료 분리배출해요.',
-        tabRest: '일반 쓰레기',
-        tabBio: '음식물 쓰레기',
-        tabRec: '재활용품',
+        checklistHeading: '🌱 도착 후 첫 분리배출 체크리스트 / Erste Mülltrennung-Checkliste',
+        check1: '1. 🏪 편의점·마트에서 거주 구역 종량제 봉투 구매',
+        check2: '2. 🦴 뼈·조개껍데기·달걀껍데기는 일반 쓰레기로',
+        check3: '3. 🧴 투명 페트병 라벨 떼고 납작하게 눌러 배출',
+        tabRest: '일반 쓰레기 (Restmüll)',
+        tabBio: '음식물 쓰레기 (Biomüll)',
+        tabRec: '재활용품 (Recycling)',
         tipBadge: '💡 생활 팁',
         dialogBadge: '편의점·마트 제시용 문장',
-        listenBtn: 'Anhören (듣기)',
+        listenBtn: '🔊 Anhören / 발음 듣기',
         flipHint: '눌러서 뒤집기 ↻',
         backHint: '앞면 보기 ↺',
         ttsPlaying: '🔊 한국어 문장을 음성으로 재생합니다...',
@@ -557,7 +592,6 @@
           meaningKo: '의미: 자취방에서 가장 흔히 쓰는 10L 일반 쓰레기 봉투 요청'
         },
         cards: [
-          // 1
           {
             icon: '🧊',
             titleDe: 'Kühlversandkarton mit Folie',
@@ -567,84 +601,76 @@
             descDe: 'Lieferkartons mit innen verklebter Kunststoff- oder Aluminium-Isolierung sind kein reines Altpapier und kommen in den Restmüllbeutel.',
             descKo: '안쪽에 비닐이나 알루미늄 보냉재가 붙어 있는 택배 상자는 종이류로 재활용되지 않으므로 일반 종량제 봉투에 버려요.'
           },
-          // 2
           {
             icon: '🧾',
             titleDe: 'Beschichtete Becher & Paketscheine',
             titleKo: '양면 코팅 종이컵 & 택배 전표',
             tagDe: 'Kein Papier',
             tagKo: '종이류 아님',
-            descDe: 'Beidseitig beschichtete Papierbecher, Thermopapier-Kassenbons und Versandetiketten (Paketscheine) gehören in den Restmüll.',
-            descKo: '양면 코팅된 종이컵, 감열지 영수증, 택배 송장(전표)은 종이류 재활용품이 아니므로 일반 쓰레기로 버립니다.'
+            descDe: 'Beidseitig beschichtete Papierbecher, Kassenbons und Versandetiketten (Paketscheine) gehören in den Restmüll.',
+            descKo: '양면 코팅된 종이컵, 영수증, 택배 송장(전표)은 종이류 재활용품이 아니므로 일반 쓰레기로 버립니다.'
           },
-          // 3
           {
             icon: '🏺',
             titleDe: 'Scherben, hitzebeständiges Glas & Keramik',
             titleKo: '깨진 유리·내열유리 & 도자기',
             tagDe: 'Restmüll',
             tagKo: '일반 쓰레기',
-            descDe: 'Kein Flaschenglas! Scherben, hitzebeständiges Glas und Keramik sicher in Zeitung einwickeln und in kleinen Mengen in den Restmüll geben.',
-            descKo: '유리병과 달리 깨진 유리·내열유리·도자기는 재활용이 안 돼요. 신문지 등에 감싸 소량은 일반 쓰레기봉투에, 대량은 특수규격마대에 버려요.'
+            descDe: 'Kein Flaschenglas! Scherben (in Zeitung eingewickelt), hitzebeständiges Glas und Keramik in kleinen Mengen in den Restmüll geben.',
+            descKo: '유리병과 달리 깨진 유리·내열유리·도자기는 재활용이 안 돼요. 신문지로 싸서 소량은 일반 쓰레기봉투에 배출해요.'
           },
-          // 4
           {
             icon: '🦀',
             titleDe: 'Muschel-, Krabben- & Garnelenschalen',
-            titleKo: '어패류 껍데기(조개·게·새우)',
+            titleKo: '어패류 껍데기(조개·굴·전복 등)',
             tagDe: 'Kein Biomüll',
             tagKo: '음식물 아님',
-            descDe: 'Anders als in manchen deutschen Bio-Tonnen gehören Muschel-, Krabben- und Garnelenschalen in Korea in den Restmüll.',
-            descKo: '조개껍데기, 게딱지, 새우 껍질 등은 한국에서 음식물 쓰레기가 아니라 일반 쓰레기(종량제 봉투)에 버려야 해요.'
+            descDe: 'Muschel-, Austern-, Abalone- und Garnelenschalen gehören in Korea in den Restmüll – nicht in den Biomüll.',
+            descKo: '조개껍데기, 굴·전복 껍데기, 게·새우 껍질 등은 한국에서 음식물 쓰레기가 아니라 일반 쓰레기(종량제 봉투)에 버려야 해요.'
           },
-          // 5
           {
             icon: '🌰',
             titleDe: 'Harte Obstschalen & Kerne',
             titleKo: '딱딱한 과일 껍데기 & 씨앗',
             tagDe: 'Restmüll',
             tagKo: '일반 쓰레기',
-            descDe: 'Harte Schalen (z. B. Kokos, Ananas-Schopf, Walnuss) und große/harte Kerne (Avocado, Pfirsich, Mango) kommen in den Restmüll.',
+            descDe: 'Harte Schalen und große/harte Kerne (z. B. Pfirsich, Mango, Avocado, Kokos) kommen in den Restmüll.',
             descKo: '복숭아·망고·아보카도 같은 단단한 씨앗이나 딱딱한 과일 껍데기는 음식물 쓰레기가 아닌 일반 쓰레기예요.'
           },
-          // 6
           {
             icon: '🧅',
             titleDe: 'Zwiebel-, Knoblauchschalen & Wurzelenden',
             titleKo: '양파·마늘 껍질 & 채소 뿌리',
             tagDe: 'Restmüll',
             tagKo: '일반 쓰레기',
-            descDe: 'Trockene Zwiebel- und Knoblauchschalen sowie Gemüsewurzeln und Maisblätter gehören in Korea in den Restmüll.',
-            descKo: '양파 껍질, 마늘 껍질, 대파·채소 뿌리 등은 일반 쓰레기봉투에 넣어야 해요.'
+            descDe: 'Zwiebel- und Knoblauchschalen sowie Wurzelenden (z. B. Frühlingszwiebel-Wurzeln) gehören in Korea in den Restmüll.',
+            descKo: '양파 껍질, 마늘 껍질, 대파 뿌리 등 채소 뿌리·껍질은 일반 쓰레기봉투에 넣어야 해요.'
           },
-          // 7
           {
             icon: '👟',
             titleDe: 'Nicht recycelbare Kleidung, Schuhe & Kissen',
             titleKo: '재활용 불가 헌옷·신발 & 베개',
             tagDe: 'Restmüll',
             tagKo: '일반 쓰레기',
-            descDe: 'Verschmutzte, nass gewordene oder abgenutzte Kleidung, einzelne Schuhe und Kissen kommen in den Restmüllbeutel (Bettdecken oft Sperrmüll).',
-            descKo: '젖었거나 오염·손상되어 재활용할 수 없는 헌옷, 신발, 베개는 일반 종량제 봉투에 버려요(이불·쿠션 등 큰 물건은 대형폐기물).'
+            descDe: 'Verschmutzte, nasse oder abgenutzte Kleidung, Schuhe und Kissen kommen in den Restmüllbeutel.',
+            descKo: '젖었거나 오염·손상되어 재활용할 수 없는 헌옷, 신발, 베개는 일반 종량제 봉투에 버려요.'
           },
-          // 8
           {
             icon: '💡',
             titleDe: 'Kaputte Leuchtstoffröhren & LED-Lampen',
             titleKo: '깨진 형광등 & LED 조명',
             tagDe: 'Bruchsicher',
             tagKo: '파손 시 주의',
-            descDe: 'Intakte Röhren/Lampen in die Sammelbox geben; zerbrochene Leuchtstoffröhren oder LED-Lampen vorsichtig verpackt in den Restmüll.',
-            descKo: '온전한 형광등·조명은 전용 수거함에 넣고, 깨진 형광등·LED 조명은 다치지 않게 감싸 일반 쓰레기봉투에 배출해요.'
+            descDe: 'Intakte Röhren/Lampen in die Sammelbox geben; zerbrochene Leuchtstoffröhren oder LED-Lampen verpackt in den Restmüll.',
+            descKo: '온전한 형광등·조명은 전용 수거함에 넣고, 깨진 형광등·LED 조명은 감싸서 일반 쓰레기봉투에 배출해요.'
           },
-          // 9
           {
             icon: '🧤',
             titleDe: 'Frischhaltefolie, Tischdecken, Gummihandschuhe & Alufolie',
             titleKo: '랩·식탁보·고무장갑 & 알루미늄 호일',
             tagDe: 'Restmüll',
             tagKo: '일반 쓰레기',
-            descDe: 'Frischhaltefolie (Wrap), Tischdecken, Gummihandschuhe und Alufolie gehören in Korea nicht ins Recycling, sondern in den Restmüll.',
+            descDe: 'Frischhaltefolie, Tischdecken, Gummihandschuhe und Alufolie gehören in Korea nicht ins Recycling, sondern in den Restmüll.',
             descKo: '랩, 식탁보, 고무장갑, 알루미늄 호일은 재활용품이 아니므로 일반 종량제 봉투에 버려주세요.'
           }
         ]
@@ -662,8 +688,8 @@
             text: 'In Korea wird Biomüll zu Tierfutter oder Kompost verarbeitet. Gieße Suppenbrühe ab und wirf Knochen, Schalen und Kerne in den Restmüll.'
           },
           ko: {
-            title: '국물·물기를 빼고 비음식물 걸러내기',
-            text: '한국의 음식물 쓰레기는 사료·퇴비로 쓰이므로 수분을 줄이는 것이 중요해요. 뼈, 조개·달걀껍데기, 단단한 씨앗은 일반 쓰레기로 버려주세요.'
+            title: '물기를 빼고 비음식물 걸러내기',
+            text: '한국의 음식물 쓰레기는 사료·퇴비로 쓰이므로 물기를 빼는 것이 중요해요. 뼈, 조개·달걀껍데기, 단단한 씨앗은 일반 쓰레기로 버려주세요.'
           }
         },
         phrase: {
@@ -673,95 +699,86 @@
           meaningKo: '의미: 소량 음식물 배출용 2L 음식물 종량제 봉투 요청'
         },
         cards: [
-          // 1
           {
             icon: '🍌',
-            titleDe: 'Abgetropfte Speisereste & Fruchtfleisch',
-            titleKo: '물기 뺀 남은 음식물 & 과육',
+            titleDe: 'Abgetropfte Speisereste',
+            titleKo: '물기 뺀 남은 음식물',
             tagDe: 'Biomüll',
             tagKo: '음식물 쓰레기',
-            descDe: 'Weiche Speisereste und Fruchtfleisch ohne harte Kerne oder Schalen gehören in den Biomüll – bitte vorher gut abtropfen lassen.',
-            descKo: '딱딱한 씨나 껍질이 없는 과육과 남은 음식물은 물기를 뺀 뒤 음식물 쓰레기로 버려요.'
+            descDe: 'Weiche Speisereste ohne harte Kerne oder Knochen gehören in den Biomüll – bitte vorher gut abtropfen lassen.',
+            descKo: '딱딱한 씨나 뼈가 없는 남은 음식물은 물기를 뺀 뒤 음식물 쓰레기로 버려요.'
           },
-          // 2
           {
             icon: '🥬',
-            titleDe: 'Weiche Gemüse- & Obstabfälle',
-            titleKo: '부드러운 채소·과일 잔여물',
+            titleDe: 'Weiche Obst- & Gemüsereste',
+            titleKo: '부드러운 과일·채소 잔여물',
             tagDe: 'Biomüll',
             tagKo: '음식물 쓰레기',
-            descDe: 'Weiche Gemüseabschnitte und Obstschalen (z. B. Banane, Apfel, Birne) kommen in den Biomüll, sofern sie nicht hart oder holzig sind.',
-            descKo: '바나나·사과·배 등 부드러운 과일 껍질과 질기지 않은 채소 잔여물은 음식물 쓰레기예요.'
+            descDe: 'Weiche Obst- und Gemüsereste (z. B. Banane, Apfel, weiches Gemüse) kommen in den Biomüll, sofern sie nicht hart sind.',
+            descKo: '바나나·사과 등 부드러운 과일·채소 잔여물은 음식물 쓰레기로 배출해요.'
           },
-          // 3
           {
             icon: '🍚',
             titleDe: 'Reis-, Nudel- & Brot-Reste',
-            titleKo: '밥·면·빵 등 곡류 잔여물',
+            titleKo: '밥·면·빵 등 곡류 음식',
             tagDe: 'Ohne Verpackung',
             tagKo: '포장 제거 필수',
-            descDe: 'Gekochter Reis, Nudeln und Brot-Reste sind Biomüll. Entferne vorher komplett alle Folien, Tüten oder Backpapier.',
-            descKo: '남은 밥, 국수·면발, 빵 조각은 음식물 쓰레기예요. 비닐 포장이나 종이 속지는 모두 떼어내세요.'
+            descDe: 'Gekochter Reis, Nudeln und Brot sind Biomüll. Entferne vorher komplett alle Folien, Tüten oder Verpackungen.',
+            descKo: '남은 밥, 국수·면, 빵 등 곡류 음식물은 음식물 쓰레기예요. 포장재는 모두 떼어내세요.'
           },
-          // 4
           {
             icon: '🦴',
-            titleDe: '[Achtung] Knochen & Schalen nicht in Biomüll!',
-            titleKo: '[주의] 뼈·껍데기는 Biomüll 아님!',
+            titleDe: '[Achtung] Hähnchen-, Schweine- & Fischknochen',
+            titleKo: '[주의] 닭·돼지·생선 뼈는 일반쓰레기',
             tagDe: '→ Restmüll',
             tagKo: '→ 일반 쓰레기',
-            descDe: 'Fleischknochen, Fischgräten sowie Muschel-, Krabben- und Garnelenschalen gehören NICHT in den Biomüll, sondern in den Restmüll.',
-            descKo: '고기 뼈, 생선 가시, 조개·게·새우 껍데기는 음식물 쓰레기가 아니에요! 반드시 일반 쓰레기봉투에 버리세요.'
+            descDe: 'Fleischknochen und Fischgräten gehören NICHT in den Biomüll, sondern in den Restmüll.',
+            descKo: '닭 뼈, 돼지 뼈, 생선 뼈·가시는 음식물 쓰레기가 아니에요! 일반 쓰레기봉투에 버리세요.'
           },
-          // 5
+          {
+            icon: '🐚',
+            titleDe: '[Achtung] Muschel-, Austern- & Abalone-Schalen',
+            titleKo: '[주의] 조개·굴·전복 껍데기는 일반쓰레기',
+            tagDe: '→ Restmüll',
+            tagKo: '→ 일반 쓰레기',
+            descDe: 'Muschel-, Austern- und Abalone-Schalen sind kein Biomüll und gehören in den Restmüll.',
+            descKo: '조개껍데기, 굴 껍데기, 전복 껍데기는 음식물 쓰레기가 아닌 일반 쓰레기예요.'
+          },
           {
             icon: '🥚',
             titleDe: '[Achtung] Eier- & Wachteleischalen',
-            titleKo: '[주의] 달걀·메추리알 껍데기 주의',
+            titleKo: '[주의] 달걀·메추리알 껍데기는 일반쓰레기',
             tagDe: '→ Restmüll',
             tagKo: '→ 일반 쓰레기',
-            descDe: 'Eierschalen und Wachteleischalen sind in Korea Restmüll und kein Biomüll – auch wenn sie in Deutschland oft im Bio landen.',
-            descKo: '달걀껍데기와 메추리알 껍데기는 독일과 달리 한국에서는 일반 쓰레기로 배출해야 해요.'
+            descDe: 'Eierschalen und Wachteleischalen sind in Korea Restmüll und kein Biomüll.',
+            descKo: '달걀껍데기와 메추리알 껍데기는 한국에서 일반 쓰레기로 배출해야 해요.'
           },
-          // 6
           {
             icon: '🍑',
-            titleDe: '[Achtung] Harte Kerne & dicke Schalen',
-            titleKo: '[주의] 단단한 씨앗·과일껍질 주의',
+            titleDe: '[Achtung] Pfirsich-, Mango-Kerne & harte Schalen',
+            titleKo: '[주의] 복숭아·망고 씨앗·단단한 껍질은 일반쓰레기',
             tagDe: '→ Restmüll',
             tagKo: '→ 일반 쓰레기',
-            descDe: 'Harte Kerne (Pfirsich, Mango, Avocado) und dicke/harte Schalen gehören in den Restmüll, nicht in den Biomüll.',
-            descKo: '복숭아·망고·아보카도 씨앗이나 단단한 껍질은 분쇄·처리에 방해가 되므로 일반 쓰레기로 버려요.'
+            descDe: 'Harte Kerne (Pfirsich, Mango) und harte Schalen gehören in den Restmüll, nicht in den Biomüll.',
+            descKo: '복숭아·망고 씨앗이나 딱딱한 껍질은 일반 쓰레기봉투에 버려요.'
           },
-          // 7
           {
             icon: '🧄',
-            titleDe: '[Achtung] Zwiebelschalen & Wurzeln',
-            titleKo: '[주의] 양파껍질·채소뿌리 주의',
+            titleDe: '[Achtung] Zwiebel-, Knoblauchschalen & Frühlingszwiebel-Wurzeln',
+            titleKo: '[주의] 양파·마늘 껍질·대파 뿌리는 일반쓰레기',
             tagDe: '→ Restmüll',
             tagKo: '→ 일반 쓰레기',
-            descDe: 'Zwiebel- und Knoblauchschalen sowie Wurzelenden gehören in Korea in den Restmüllbeutel und nicht in den Biomüll.',
-            descKo: '양파 껍질, 마늘 껍질, 채소 뿌리 끝부분은 음식물 쓰레기가 아닌 일반 쓰레기예요.'
+            descDe: 'Zwiebel- und Knoblauchschalen sowie Frühlingszwiebel-Wurzeln gehören in Korea in den Restmüllbeutel.',
+            descKo: '양파 껍질, 마늘 껍질, 대파 뿌리는 음식물 쓰레기가 아닌 일반 쓰레기예요.'
           },
-          // 8
-          {
-            icon: '🍲',
-            titleDe: 'Suppen- & Eintopf-Reste (gut abtropfen!)',
-            titleKo: '찌개·국물 건더기(물기 제거 필수)',
-            tagDe: 'Wasser abgießen',
-            tagKo: '국물·물기 제거',
-            descDe: 'Gieße Brühe und Flüssigkeit vorab ab und gib nur die festen Essensreste in den Biomüll, damit nichts ausläuft.',
-            descKo: '찌개나 국물의 국물은 따라내고 남은 건더기만 물기를 빼서 음식물 쓰레기로 버려주세요.'
-          },
-          // 9
           {
             icon: '🛍️',
-            titleDe: 'Richtige Nutzung kleiner Biomüllbeutel',
-            titleKo: '소량 음식물 쓰레기 봉투 사용법',
-            tagDe: 'Offizieller Beutel',
+            titleDe: 'Tipp: Nutzung von Biomüll-Beuteln',
+            titleKo: '팁: 음식물 전용 봉투 사용법',
+            tagDe: 'Biomüllbeutel',
             tagKo: '전용 봉투 사용',
-            descDe: 'Nutze kleine offizielle Biomüllbeutel (z. B. 1–3 L) oder die Sammelstelle deines Wohnorts und vermeide zu viel Flüssigkeit.',
-            descKo: '1~3L 등 소량 음식물 전용 봉투나 거주지 수거함 규칙에 맞춰 깔끔하게 묶어 배출하세요.'
+            descDe: 'Nutze offizielle Biomüll-Beutel (oder die Sammelstelle vor Ort) und gieße überschüssige Flüssigkeit vorher ab.',
+            descKo: '음식물 전용 봉투나 거주지 수거함 규칙에 맞춰 물기를 뺀 뒤 깔끔하게 배출하세요.'
           }
         ]
       },
@@ -779,7 +796,7 @@
           },
           ko: {
             title: '비우고 · 헹구고 · 라벨 떼고 · 납작하게',
-            text: '한국 생수병은 보증금이 없는 경우가 대부분이에요. 라벨과 테이프를 떼고 물로 헹군 뒤 부피를 줄여 재활용함에 버려주세요.'
+            text: '한국 생수병은 보증금이 없는 경우가 대부분이에요. 라벨과 테이프를 떼고 헹군 뒤 부피를 줄여 재활용함에 버려주세요.'
           }
         },
         phrase: {
@@ -789,95 +806,86 @@
           meaningKo: '의미: 투명 페트병 재활용 핵심 규칙 (별도 봉투 구매 불필요)'
         },
         cards: [
-          // 1
           {
             icon: '📦',
             titleDe: 'Kartons ohne Klebeband',
             titleKo: '테이프 제거 골판지 택배 상자',
             tagDe: 'Klebeband ab',
-            tagKo: '테이프·송장 제거',
-            descDe: 'Entferne Klebeband und Versandetiketten, falte Kartons flach zusammen und bündle sie sauber fürs Altpapier.',
-            descKo: '택배 박스에 붙은 테이프와 운송장 스티커를 떼어낸 뒤 납작하게 접어 종이류로 배출하세요.'
+            tagKo: '테이프 제거',
+            descDe: 'Entferne Klebeband und Etiketten, falte Versandkartons flach zusammen und gib sie ins Altpapier.',
+            descKo: '택배 상자에 붙은 테이프와 송장을 떼어낸 뒤 납작하게 접어 종이류로 배출하세요.'
           },
-          // 2
           {
             icon: '🍾',
-            titleDe: 'Ausgespülte Glasflaschen',
-            titleKo: '세척한 음료·주류 유리병',
+            titleDe: 'Ausgespülte Glasflaschen (ohne Scherben)',
+            titleKo: '세척한 유리병(깨진 유리 제외)',
             tagDe: 'Ausspülen',
             tagKo: '헹군 후 배출',
-            descDe: 'Spüle Glasflaschen kurz aus, entferne Deckel und gib sie ins Glas-Recycling (Mehrwegflaschen ggf. im Supermarkt abgeben).',
-            descKo: '유리병은 내용물을 비우고 헹군 뒤 뚜껑을 분리해 배출해요. 소주·맥주병 등 빈병 보증금 대상 병은 마트 반납도 가능해요.'
+            descDe: 'Spüle Glasflaschen aus und gib sie ins Glas-Recycling. Scherben gehören nicht hierher, sondern in den Restmüll.',
+            descKo: '유리병은 내용물을 비우고 헹군 뒤 배출해요. 깨진 유리는 재활용이 안 되니 일반 쓰레기로 버려요.'
           },
-          // 3
           {
             icon: '🥫',
-            titleDe: 'Metalldosen, Butangas & Batterien',
-            titleKo: '금속캔 & 부탄가스·건전지 구분',
-            tagDe: 'Gas & Batterie extra',
-            tagKo: '가스 제거·건전지 별도',
-            descDe: 'Dosen ausspülen. Butangas-Dosen draußen komplett entlüften (kein Loch stechen!), Batterien in die Batterie-Sammelbox.',
-            descKo: '캔은 헹궈 배출하고, 부탄가스는 통풍이 잘 되는 곳에서 노즐로 가스를 완전히 뺀 뒤 배출하세요. 건전지는 전용 건전지함에 넣어요.'
+            titleDe: 'Metalldosen & entlüftete Butangas-Dosen',
+            titleKo: '내용물 제거 캔 & 가스 뺀 부탄가스',
+            tagDe: 'Gas entfernen',
+            tagKo: '내용물·가스 제거',
+            descDe: 'Dosen ausspülen. Butangas-Dosen draußen an der Düse komplett entlüften (kein Loch stechen!) und recyceln.',
+            descKo: '캔은 내용물을 비우고 헹궈 배출하며, 부탄가스는 통풍이 잘 되는 곳에서 노즐로 가스를 뺀 뒤 버려요.'
           },
-          // 4
+          {
+            icon: '🔋',
+            titleDe: 'Batterien & Kleingeräte separat',
+            titleKo: '별도 건전지·소형가전 배출 안내',
+            tagDe: 'Sammelbox',
+            tagKo: '전용함 배출',
+            descDe: 'Batterien und kleine Elektrogeräte (z. B. alte Kabel, kleine Geräte) in die dafür vorgesehenen Sammelboxen geben.',
+            descKo: '건전지와 소형 전자제품은 일반 쓰레기와 섞지 말고 전용 수거함이나 배출함에 따로 버려주세요.'
+          },
           {
             icon: '🧊',
             titleDe: 'Saubere Styroporboxen',
             titleKo: '깨끗한 스티로폼 상자',
-            tagDe: 'Sauber & trocken',
-            tagKo: '이물질 없는 스티로폼',
-            descDe: 'Saubere Styroporboxen ohne Etiketten ins Recycling geben. Verschmutztes Styropor oder Obstnetze gehören in den Restmüll.',
-            descKo: '스티커를 뗀 깨끗한 스티로폼 상자는 재활용해요. 음식물이 묻어 닦이지 않는 스티로폼이나 과일 포장망은 일반 쓰레기예요.'
+            tagDe: 'Sauber',
+            tagKo: '이물질 없는 상자',
+            descDe: 'Saubere Styroporboxen ohne Klebereste recyceln. Verschmutztes Styropor mit Essensresten und Obstnetze in den Restmüll.',
+            descKo: '깨끗한 스티로폼 상자는 재활용해요. 음식물이 묻은 스티로폼이나 과일 포장망은 일반 쓰레기예요.'
           },
-          // 5
           {
             icon: '🛍️',
-            titleDe: 'Folien & Tüten (Snacks, Kaffee, Luftpolster, Versand)',
-            titleKo: '비닐류(과자·커피봉투·뽁뽁이·택배봉투)',
-            tagDe: 'Folien-Recycling',
-            tagKo: '비닐류 배출',
-            descDe: 'Snack-, Kaffee- und Versandtüten sowie Luftpolsterfolie kommen ins Folien-Recycling. Frischhaltefolie (Wrap) gehört in den Restmüll!',
-            descKo: '과자·커피 봉지, 뽁뽁이, 택배 비닐봉투는 비닐류로 버려요. 단, 랩·식탁보·고무장갑은 일반 쓰레기입니다.'
+            titleDe: 'Snack-, Kaffee-, Luftpolster- & Versandtüten',
+            titleKo: '과자·커피 비닐·뽁뽁이·택배봉투',
+            tagDe: 'Klarsichttüte',
+            tagKo: '투명봉투에 모아 배출',
+            descDe: 'Snack-, Kaffee-, Luftpolster- und Versandtüten in einer transparenten Tüte sammeln und als Folien-Recycling abgeben.',
+            descKo: '과자·커피 봉지, 뽁뽁이, 택배 비닐봉투는 투명 봉투에 모아 비닐류로 배출하세요.'
           },
-          // 6
           {
             icon: '🧴',
             titleDe: 'Klare PET-Flaschen (ohne Etikett, flachgedrückt)',
-            titleKo: '투명 페트병(라벨 제거·압착)',
+            titleKo: '라벨 제거·압착 투명 페트병',
             tagDe: 'Etikett ab & flach',
-            tagKo: '라벨 제거·찌그러뜨림',
-            descDe: 'Kein Pfand wie in Deutschland: Etikett abziehen, ausspülen, flach drücken und separat ins Recycling für klare PET-Flaschen geben.',
-            descKo: '독일과 달리 대부분 보증금이 없어요. 라벨을 떼고 헹군 뒤 찌그러뜨려서 투명 페트병 전용함에 버려주세요.'
+            tagKo: '라벨 제거·압착',
+            descDe: 'Kein Pfand wie in Deutschland: Etikett abziehen, flach drücken und separat ins Recycling für klare PET-Flaschen geben.',
+            descKo: '투명 페트병은 라벨을 떼고 찌그러뜨려서 투명 페트병 전용함에 버려주세요.'
           },
-          // 7
-          {
-            icon: '🥡',
-            titleDe: 'Kunststoffbehälter (ausgespült)',
-            titleKo: '플라스틱 용기(세척 후 배출)',
-            tagDe: 'Sauber spülen',
-            tagKo: '내용물 세척',
-            descDe: 'Spüle Lebensmittel- und Lieferbehälter sauber aus und gib sie ins Kunststoff-Recycling. Stark verfärbtes/fettiges in den Restmüll.',
-            descKo: '배달·식품 플라스틱 용기는 음식물과 기름기를 씻어낸 뒤 플라스틱류에 배출해요.'
-          },
-          // 8
           {
             icon: '🧸',
             titleDe: 'Gemischtes Spielzeug, Kleiderbügel & Zahnbürsten',
-            titleKo: '혼합재질 완구·옷걸이·칫솔 주의',
-            tagDe: 'Oft Restmüll',
-            tagKo: '재질별 확인 필요',
-            descDe: 'Nicht alles aus Plastik ist recycelbar: Gemischtes Spielzeug, Kleiderbügel oder Zahnbürsten gehören oft in den Restmüll (Batterie-Spielzeug in E-Schrott).',
-            descKo: '플라스틱처럼 보여도 혼합재질 완구, 옷걸이, 칫솔 등은 재활용이 안 돼 일반 쓰레기인 경우가 많아요(배터리 내장 완구는 소형가전함).'
+            titleKo: '혼합재질 플라스틱 완구·옷걸이·칫솔 구분',
+            tagDe: 'Material prüfen',
+            tagKo: '재질별 구분 배출',
+            descDe: 'Gemischtes Plastikspielzeug, Kleiderbügel und Zahnbürsten sind oft nicht sortenrein recycelbar und gehören meist in den Restmüll.',
+            descKo: '혼합재질 플라스틱 완구, 옷걸이, 칫솔 등은 재활용이 어려운 경우가 많으니 재질과 지역 기준에 맞춰 구분해 버려요.'
           },
-          // 9
           {
             icon: '👕',
-            titleDe: 'Saubere Kleidung & Schuhe (Altkleidercontainer)',
+            titleDe: 'Saubere Kleidung & Schuhe (Altkleiderbox)',
             titleKo: '깨끗한 헌옷·신발(전용 수거함)',
-            tagDe: 'Trocken & sauber',
-            tagKo: '전용 수거함 배출',
-            descDe: 'Saubere, trockene Kleidung, Schuhe und Taschen kommen in die Altkleider-Sammelbox (Altkleidercontainer).',
-            descKo: '깨끗하고 젖지 않은 헌옷·신발·가방은 폐의류 전용 수거함에 깔끔하게 담아 배출하세요.'
+            tagDe: 'Altkleiderbox',
+            tagKo: '전용 수거함',
+            descDe: 'Saubere, trockene Kleidung und Schuhe in die Altkleider-Sammelbox geben.',
+            descKo: '깨끗하고 젖지 않은 헌옷과 신발은 폐의류 전용 수거함에 넣어주세요.'
           }
         ]
       }
@@ -963,6 +971,11 @@
       document.getElementById('summary3Title').textContent = t.sum3Title;
       document.getElementById('summary3Desc').textContent = t.sum3Desc;
 
+      document.getElementById('checklistHeading').textContent = t.checklistHeading;
+      document.getElementById('checkStep1').textContent = t.check1;
+      document.getElementById('checkStep2').textContent = t.check2;
+      document.getElementById('checkStep3').textContent = t.check3;
+
       document.getElementById('tabTitleRest').textContent = t.tabRest;
       document.getElementById('tabTitleBio').textContent = t.tabBio;
       document.getElementById('tabTitleRec').textContent = t.tabRec;
@@ -991,17 +1004,14 @@
         }`;
       });
 
-      // 팁 말풍선 업데이트
       document.getElementById('tipTitle').textContent = cat.tip[currentLang].title;
       document.getElementById('tipContent').textContent = cat.tip[currentLang].text;
 
-      // 편의점·마트 제시용 문장 박스 업데이트
       document.getElementById('koreanPhraseText').textContent = cat.phrase.korean;
       document.getElementById('romanizationText').textContent = cat.phrase.roman;
       document.getElementById('phraseMeaningText').textContent =
         currentLang === 'de' ? cat.phrase.meaningDe : cat.phrase.meaningKo;
 
-      // 3열 플립 카드 9개 렌더링
       flipCardGrid.innerHTML = '';
       cat.cards.forEach((cardItem) => {
         const mainTitle = currentLang === 'de' ? cardItem.titleDe : cardItem.titleKo;
